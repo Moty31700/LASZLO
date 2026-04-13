@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>לסלו רוט בן 105 — Analyse bilingue</title>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --paper: #f5f0e8;
+    --sepia: #c4a96b;
+    --sepia-light: #e8d8b0;
+    --sepia-dark: #7a5c2e;
+    --red: #8b1a1a;
+    --red-light: #f0dada;
+    --blue: #1a3a5c;
+    --blue-light: #d8e8f5;
+    --green: #1a4a2e;
+    --green-light: #d5e8d8;
+    --purple: #3d1a5c;
+    --purple-light: #e5d8f5;
+    --cream: #faf7f0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Frank Ruhl Libre', serif;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 20%, rgba(196,169,107,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(139,26,26,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HEADER ── */
+  header {
+    border-bottom: 2px solid var(--ink);
+    padding: 48px 0 28px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  .masthead {
+    font-family: 'EB Garamond', serif;
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--sepia-dark);
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  h1 {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-weight: 900;
+    font-size: clamp(32px, 5vw, 60px);
+    line-height: 1.1;
+    letter-spacing: -.01em;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--sepia-dark);
+    line-height: 1.5;
+    max-width: 680px;
+  }
+
+  .byline {
+    margin-top: 20px;
+    font-size: 11px;
+    letter-spacing: .1em;
+    color: var(--sepia-dark);
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 36px;
+    padding: 16px 20px;
+    background: var(--cream);
+    border: 1px solid var(--sepia-light);
+    border-radius: 4px;
+  }
+
+  .legend-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--sepia-dark);
+    width: 100%;
+    margin-bottom: 4px;
+  }
+
+  .leg-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .leg-dot {
+    width: 12px; height: 12px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* ── COLUMNS ── */
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .col-heb {
+    border-right: 1px solid var(--sepia-light);
+    padding-right: 32px;
+  }
+
+  .col-fr {
+    padding-left: 32px;
+    direction: ltr;
+  }
+
+  .col-label {
+    font-family: 'EB Garamond', serif;
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--sepia);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  /* ── ARTICLE SECTIONS ── */
+  .article-section {
+    margin-bottom: 32px;
+  }
+
+  .section-title {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--sepia-dark);
+    border-bottom: 1px solid var(--sepia-light);
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    letter-spacing: .03em;
+  }
+
+  .para {
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+
+  .para-fr {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    line-height: 1.85;
+    color: #2a2010;
+    margin-bottom: 14px;
+  }
+
+  /* ── EXPRESSIONS ── */
+  .expr {
+    display: inline;
+    cursor: pointer;
+    border-radius: 2px;
+    padding: 0 2px;
+    position: relative;
+    transition: opacity .15s;
+  }
+
+  .expr:hover { opacity: .8; }
+
+  /* couleurs par catégorie */
+  .e1 { background: var(--red-light); border-bottom: 2px solid var(--red); }
+  .e2 { background: var(--blue-light); border-bottom: 2px solid var(--blue); }
+  .e3 { background: var(--green-light); border-bottom: 2px solid var(--green); }
+  .e4 { background: var(--purple-light); border-bottom: 2px solid var(--purple); }
+  .e5 { background: #fdf5d5; border-bottom: 2px solid #b08800; }
+
+  /* ── EXPRESSIONS TABLE ── */
+  .expr-section {
+    margin-top: 56px;
+    border-top: 2px solid var(--ink);
+    padding-top: 32px;
+    direction: ltr;
+  }
+
+  .expr-section h2 {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-weight: 700;
+    font-size: 22px;
+    margin-bottom: 8px;
+    direction: rtl;
+  }
+
+  .expr-section .sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--sepia-dark);
+    margin-bottom: 28px;
+    direction: ltr;
+  }
+
+  .expr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+    gap: 14px;
+  }
+
+  .expr-card {
+    background: var(--cream);
+    border: 1px solid var(--sepia-light);
+    border-radius: 6px;
+    padding: 14px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .expr-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+  }
+
+  .expr-card.c1::before { background: var(--red); }
+  .expr-card.c2::before { background: var(--blue); }
+  .expr-card.c3::before { background: var(--green); }
+  .expr-card.c4::before { background: var(--purple); }
+  .expr-card.c5::before { background: #b08800; }
+
+  .expr-heb {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-weight: 700;
+    font-size: 20px;
+    direction: rtl;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .expr-translit {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--sepia-dark);
+    margin-bottom: 6px;
+    letter-spacing: .02em;
+  }
+
+  .expr-fr {
+    font-family: 'EB Garamond', serif;
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .expr-note {
+    font-size: 12px;
+    color: var(--sepia-dark);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .expr-cat {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-family: 'EB Garamond', serif;
+  }
+
+  .cat1 { background: var(--red-light); color: var(--red); }
+  .cat2 { background: var(--blue-light); color: var(--blue); }
+  .cat3 { background: var(--green-light); color: var(--green); }
+  .cat4 { background: var(--purple-light); color: var(--purple); }
+  .cat5 { background: #fdf5d5; color: #7a5f00; }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    margin: 32px 0;
+    padding: 24px 32px;
+    border-left: 4px solid var(--red);
+    background: var(--cream);
+    direction: rtl;
+  }
+
+  .pull-quote p {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .pull-quote .attrib {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--sepia-dark);
+  }
+
+  .pull-quote-fr {
+    margin: 16px 0 32px;
+    padding: 20px 32px;
+    border-left: 4px solid var(--blue);
+    background: var(--cream);
+    direction: ltr;
+  }
+
+  .pull-quote-fr p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.6;
+    color: #1a1a2a;
+    margin-bottom: 6px;
+  }
+
+  .pull-quote-fr .attrib {
+    font-size: 12px;
+    font-family: 'EB Garamond', serif;
+    color: var(--sepia-dark);
+    letter-spacing: .05em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--sepia-light);
+    font-family: 'EB Garamond', serif;
+    font-size: 12px;
+    color: var(--sepia-dark);
+    letter-spacing: .05em;
+    direction: ltr;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media (max-width: 700px) {
+    .columns { grid-template-columns: 1fr; }
+    .col-heb { border-right: none; padding-right: 0; border-bottom: 1px solid var(--sepia-light); padding-bottom: 24px; margin-bottom: 24px; }
+    .col-fr { padding-left: 0; }
+    .expr-grid { grid-template-columns: 1fr; }
+  }
+
+  .number-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    font-size: 10px;
+    font-family: 'EB Garamond', serif;
+    font-weight: 700;
+    vertical-align: middle;
+    margin-right: 2px;
+    flex-shrink: 0;
+  }
+
+  .nb1 { background: var(--red-light); color: var(--red); }
+  .nb2 { background: var(--blue-light); color: var(--blue); }
+  .nb3 { background: var(--green-light); color: var(--green); }
+  .nb4 { background: var(--purple-light); color: var(--purple); }
+  .nb5 { background: #fdf5d5; color: #7a5f00; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="masthead">
+      <span>ידיעות אחרונות · Yedioth Ahronoth</span>
+      <span style="direction:ltr">05.07.2025 · Analyse bilingue Hébreu–Français</span>
+    </div>
+    <h1>לסלו רוט בן 105</h1>
+    <p class="subtitle">« אני אומר תודה על כל יום » — « Je dis merci pour chaque jour »</p>
+    <div class="byline">
+      <span>מאת / Par : אמיר שוורץ · Amir Schwartz</span>
+      <span style="direction:ltr">Texte intégral réécrit · Expressions annotées</span>
+    </div>
+  </header>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <span class="legend-title">Légende des expressions annotées</span>
+    <span class="leg-item"><span class="leg-dot" style="background:var(--red)"></span> Expressions idiomatiques</span>
+    <span class="leg-item"><span class="leg-dot" style="background:var(--blue)"></span> Formules de survie / témoignage</span>
+    <span class="leg-item"><span class="leg-dot" style="background:var(--green)"></span> Métaphores musicales</span>
+    <span class="leg-item"><span class="leg-dot" style="background:var(--purple)"></span> Expressions temporelles</span>
+    <span class="leg-item"><span class="leg-dot" style="background:#b08800"></span> Citations directes remarquables</span>
+  </div>
+
+  <!-- TEXTE EN COLONNES -->
+  <div class="columns">
+
+    <!-- COLONNE HÉBREU -->
+    <div class="col-heb">
+      <span class="col-label">טקסט עברי מחודש ← Texte hébreu réécrit</span>
+
+      <div class="article-section">
+        <div class="section-title">פתיחה — Introduction</div>
+        <p class="para">
+          לסלו רוט הוא <span class="expr e3">אחד המעבדים והמנצחים הבולטים</span> במוזיקה הישראלית.
+          <span class="expr e4">שלשום, ביום שישי</span>, חגג את יום הולדתו ה-105.
+          כן, 105 שנים. <span class="expr e1">מה מאחלים לאדם שמגיע לגיל כזה?</span>
+        </p>
+        <p class="para">
+          <span class="expr e5">«עד שלא לוקחים לך את האוויר, יש תקווה ויש חיים»</span>,
+          אמר בשיחת טלפון עם "ידיעות אחרונות", <span class="expr e1">צלול ורהוט</span>.
+          <span class="expr e5">«זה עזר לי גם בזמנים ההם, כשהייתה סכנה כל דקה»</span>.
+        </p>
+      </div>
+
+      <div class="pull-quote">
+        <p>«עד שלא לוקחים לך את האוויר, יש תקווה ויש חיים»</p>
+        <span class="attrib">— לסלו רוט, גיל 105</span>
+      </div>
+
+      <div class="article-section">
+        <div class="section-title">השואה — La Shoah</div>
+        <p class="para">
+          כשהוא אומר <span class="expr e2">«הזמנים ההם»</span>,
+          הוא מתכוון לתקופת השואה.
+          רוט, <span class="expr e4">יליד רומניה</span>,
+          <span class="expr e2">נשלח עם הוריו לאושוויץ</span>.
+          אמו <span class="expr e2">וכמה מבני משפחתו נרצחו</span> כשהגיעו לשם,
+          ואותו <span class="expr e2">השאירו בחיים</span>
+          כדי שיעזור <span class="expr e2">בפינוי גופות</span>.
+        </p>
+        <p class="para">
+          בהמשך, הוא ואביו נשלחו <span class="expr e4">למחנה ריכוז באוסטריה</span>,
+          שם <span class="expr e3">הצטרף לתזמורת של המחנה</span>.
+        </p>
+        <p class="para">
+          <span class="expr e4">בליל הסילבסטר של 1944</span>
+          נשלח לנגן במסיבה של קציני אס-אס.
+          <span class="expr e5">«היה שם חייל שיכור שאיים עליי באקדח כדי שאנגן את השיר שהוא הכי אוהב, אבל הוא לא אמר מהו השיר הזה»</span>,
+          <span class="expr e1">נזכר רוט</span>.
+          <span class="expr e5">«הבנתי שאם אטעה, הוא יהרוג אותי, וחיפשתי פתרון»</span>.
+        </p>
+        <p class="para">
+          בין הקטעים שבחר לנגן הייתה <span class="expr e3">יצירה של היידן</span>,
+          שחלק ממנה הפך בהמשך <span class="expr e3">להמנון הגרמני</span>.
+          <span class="expr e5">«ניגנתי את זה במשך עשר דקות שנראו כמו נצח,
+          וכשסיימתי, הרגשתי שהוא מוריד ממני את האקדח.
+          זו הייתה <span class="expr e1">הפעם היחידה ששמחתי לחזור למחנה</span>»</span>.
+        </p>
+      </div>
+
+      <div class="article-section">
+        <div class="section-title">קריירה בישראל — Carrière en Israël</div>
+        <p class="para">
+          <span class="expr e4">ב-1960 עלה לישראל</span>
+          <span class="expr e1">והעמיד שני דורות של מוזיקאים</span>:
+          בנו פאול שירת <span class="expr e3">כגיטריסט בלהקת פיקוד הצפון</span>
+          וניגן <span class="expr e3">בתוכנית הייחיד הראשונה של חוה אלברשטיין</span>,
+          ונכדו פיטר <span class="expr e1">הוא ממוזיקאי הרוק הפעילים כאן</span>.
+        </p>
+        <p class="para">
+          רוט הסבא <span class="expr e3">ניצח על תזמורות ואופרות</span>
+          בארץ ובחו"ל, ועל <span class="expr e3">מקהלת צדיקוב</span>,
+          שבוגריה <span class="expr e1">שומרים איתו על קשר עד היום</span>.
+          הוא ניצח גם <span class="expr e4">בפסטיבלי זמר</span>
+          ועבד עם גדולי הזמרים,
+          ובהם <span class="expr e3">אריק איינשטיין ויהורם גאון</span>.
+        </p>
+        <p class="para">
+          <span class="expr e3">אחד הפרויקטים הבולטים שלו</span>
+          הוא האלבום משירי סשה ארגוב
+          של עדנה גורן וקובי רכט,
+          שהוא <span class="expr e3">עיבד מחצית משיריו</span>.
+        </p>
+      </div>
+
+      <div class="article-section">
+        <div class="section-title">ראיון — L'interview</div>
+        <p class="para">
+          <strong>— הגעת מהעולם הקלאסי. איך התחברת למוזיקה הזו?</strong>
+        </p>
+        <p class="para">
+          <span class="expr e5">«זה היה נחמד, למרות שזו לא ממש המוזיקה שאני אוהב. לפעמים עושים לא מה שאוהבים»</span>.
+        </p>
+        <p class="para">
+          <strong>— ואיך החיים בגיל כה מופלג?</strong>
+        </p>
+        <p class="para">
+          <span class="expr e5">«אני אומר תודה על כל יום ומקווה שיהיו לנו רק ימים שקטים»</span>.
+        </p>
+      </div>
+    </div>
+
+    <!-- COLONNE FRANÇAISE -->
+    <div class="col-fr">
+      <span class="col-label">Traduction française → Traduction française</span>
+
+      <div class="article-section">
+        <div class="section-title">Introduction</div>
+        <p class="para-fr">
+          László Rot est <span class="expr e3">l'un des arrangeurs et chefs d'orchestre les plus éminents</span> de la musique israélienne.
+          <span class="expr e4">Avant-hier, vendredi</span>, il a fêté son 105e anniversaire.
+          Oui, 105 ans. <span class="expr e1">Que souhaiter à un homme qui atteint un tel âge ?</span>
+        </p>
+        <p class="para-fr">
+          <span class="expr e5">« Tant qu'on ne vous prend pas l'air, il y a espoir et il y a la vie »</span>,
+          a-t-il déclaré lors d'un entretien téléphonique avec <em>Yedioth Ahronoth</em>,
+          <span class="expr e1">lucide et éloquent</span>.
+          <span class="expr e5">« Cela m'a aidé même en ces temps-là, quand il y avait un danger à chaque minute »</span>.
+        </p>
+      </div>
+
+      <div class="pull-quote-fr">
+        <p>« Tant qu'on ne vous prend pas l'air, il y a espoir et il y a la vie. »</p>
+        <span class="attrib">— LÁSZLÓ ROT, 105 ANS</span>
+      </div>
+
+      <div class="article-section">
+        <div class="section-title">La Shoah</div>
+        <p class="para-fr">
+          Lorsqu'il dit <span class="expr e2">« ces temps-là »</span>,
+          il fait référence à la période de la Shoah.
+          Rot, <span class="expr e4">originaire de Roumanie</span>,
+          a <span class="expr e2">été envoyé avec ses parents à Auschwitz</span>.
+          Sa mère et <span class="expr e2">plusieurs membres de sa famille furent assassinés</span> à leur arrivée,
+          et lui <span class="expr e2">fut laissé en vie</span>
+          pour aider <span class="expr e2">à l'évacuation des corps</span>.
+        </p>
+        <p class="para-fr">
+          Par la suite, lui et son père furent envoyés <span class="expr e4">dans un camp de concentration en Autriche</span>,
+          où il <span class="expr e3">rejoignit l'orchestre du camp</span>.
+        </p>
+        <p class="para-fr">
+          <span class="expr e4">La nuit du réveillon de 1944</span>,
+          il fut envoyé jouer lors d'une fête des officiers SS.
+          <span class="expr e5">« Il y avait là un soldat ivre qui me menaçait avec un pistolet pour que je joue la chanson qu'il préférait, mais il n'avait pas dit quelle était cette chanson »</span>,
+          <span class="expr e1">se rappelle Rot</span>.
+          <span class="expr e5">« J'ai compris que si je me trompais, il me tuerait, et j'ai cherché une solution »</span>.
+        </p>
+        <p class="para-fr">
+          Parmi les morceaux qu'il choisit de jouer se trouvait <span class="expr e3">une œuvre de Haydn</span>
+          dont une partie est devenue par la suite <span class="expr e3">l'hymne national allemand</span>.
+          <span class="expr e5">« J'ai joué cela pendant dix minutes qui m'ont semblé une éternité,
+          et quand j'ai terminé, j'ai senti qu'il abaissait le pistolet.
+          C'était <span class="expr e1">la seule fois où j'ai été heureux de retourner au camp</span> »</span>.
+        </p>
+      </div>
+
+      <div class="article-section">
+        <div class="section-title">Carrière en Israël</div>
+        <p class="para-fr">
+          <span class="expr e4">En 1960, il fit son alyah</span> [monta en Israël]
+          <span class="expr e1">et forma deux générations de musiciens</span> :
+          son fils Paul servit <span class="expr e3">comme guitariste dans le groupe du Commandement Nord</span>
+          et joua <span class="expr e3">lors du premier récital solo de Hava Alberstein</span> ;
+          son petit-fils Peter <span class="expr e1">fait partie des musiciens de rock actifs du pays</span>.
+        </p>
+        <p class="para-fr">
+          Le grand-père Rot <span class="expr e3">dirigea des orchestres et des opéras</span>
+          en Israël et à l'étranger, ainsi que <span class="expr e3">la chorale Zedikow</span>,
+          dont les anciens élèves <span class="expr e1">gardent contact avec lui à ce jour</span>.
+          Il dirigea également <span class="expr e4">des festivals de chant</span>
+          et travailla avec les plus grands chanteurs,
+          parmi lesquels <span class="expr e3">Arik Einstein et Yehoram Gaon</span>.
+        </p>
+        <p class="para-fr">
+          <span class="expr e3">L'un de ses projets les plus marquants</span>
+          est l'album de chansons de Sacha Argov
+          interprété par Edna Goren et Kobi Rekht,
+          dont il a <span class="expr e3">arrangé la moitié des titres</span>.
+        </p>
+      </div>
+
+      <div class="article-section">
+        <div class="section-title">L'interview</div>
+        <p class="para-fr">
+          <strong>— Vous venez du monde classique. Comment vous êtes-vous lié à cette musique [israélienne] ?</strong>
+        </p>
+        <p class="para-fr">
+          <span class="expr e5">« C'était agréable, même si ce n'est pas vraiment la musique que j'aime. Parfois on fait ce que l'on n'aime pas. »</span>
+        </p>
+        <p class="para-fr">
+          <strong>— Et comment est la vie à un âge si avancé ?</strong>
+        </p>
+        <p class="para-fr">
+          <span class="expr e5">« Je dis merci pour chaque jour et j'espère que nous n'aurons que des jours calmes. »</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION EXPRESSIONS -->
+  <div class="expr-section">
+    <h2>מבחר ביטויים ומשפטים — Expressions et phrases clés</h2>
+    <p class="sub">Relevé des 25 expressions les plus significatives du texte avec analyse et traduction</p>
+
+    <div class="expr-grid">
+
+      <!-- Cat 5 : Citations directes -->
+      <div class="expr-card c5">
+        <span class="expr-cat cat5">Citation directe</span>
+        <div class="expr-heb">עד שלא לוקחים לך את האוויר, יש תקווה ויש חיים</div>
+        <div class="expr-translit">ad shelo lokkhim lekha et ha'avir, yesh tikva veyesh khayyim</div>
+        <div class="expr-fr">« Tant qu'on ne vous prend pas l'air, il y a de l'espoir et il y a la vie. »</div>
+        <div class="expr-note">Philosophie de vie centrale de Rot. La métaphore de l'air (אֲוִיר) renvoie à la fois à la respiration physique et à l'espace vital. Expression de la résilience des survivants.</div>
+      </div>
+
+      <div class="expr-card c5">
+        <span class="expr-cat cat5">Citation directe</span>
+        <div class="expr-heb">אני אומר תודה על כל יום</div>
+        <div class="expr-translit">ani omer toda al kol yom</div>
+        <div class="expr-fr">« Je dis merci pour chaque jour. »</div>
+        <div class="expr-note">Formule de gratitude quotidienne. L'usage du participe actif אוֹמֵר (beinoni) exprime une action continue, un rituel ancré dans le présent.</div>
+      </div>
+
+      <div class="expr-card c5">
+        <span class="expr-cat cat5">Citation directe</span>
+        <div class="expr-heb">הבנתי שאם אטעה, הוא יהרוג אותי, וחיפשתי פתרון</div>
+        <div class="expr-translit">hevanti she'im et'e, hu yaharg oti, vekhipasti pitron</div>
+        <div class="expr-fr">« J'ai compris que si je me trompais, il me tuerait, et j'ai cherché une solution. »</div>
+        <div class="expr-note">Tension dramatique maximale. L'antithèse entre la mort imminente et la recherche calme d'une solution illustre le sang-froid du musicien.</div>
+      </div>
+
+      <div class="expr-card c5">
+        <span class="expr-cat cat5">Citation directe</span>
+        <div class="expr-heb">זו הייתה הפעם היחידה ששמחתי לחזור למחנה</div>
+        <div class="expr-translit">zo hayta hapaam hayekhida shessamakhti lakhazor lamakhane</div>
+        <div class="expr-fr">« C'était la seule fois où j'ai été heureux de retourner au camp. »</div>
+        <div class="expr-note">Oxymore poignant : la joie (שמחה) associée au retour au camp de concentration. Ironie tragique caractéristique du témoignage des survivants.</div>
+      </div>
+
+      <div class="expr-card c5">
+        <span class="expr-cat cat5">Citation directe</span>
+        <div class="expr-heb">לפעמים עושים לא מה שאוהבים</div>
+        <div class="expr-translit">lif'amim osim lo ma she'ohavim</div>
+        <div class="expr-fr">« Parfois on fait ce que l'on n'aime pas. »</div>
+        <div class="expr-note">Sagesse sobre et universelle. Formulée au pluriel indéfini (עוֹשִׂים), elle dépasse le cas particulier et vaut pour tout être humain.</div>
+      </div>
+
+      <div class="expr-card c5">
+        <span class="expr-cat cat5">Citation directe</span>
+        <div class="expr-heb">מקווה שיהיו לנו רק ימים שקטים</div>
+        <div class="expr-translit">mekave sheyihyu lanu rak yamim shqetim</div>
+        <div class="expr-fr">« J'espère que nous n'aurons que des jours calmes. »</div>
+        <div class="expr-note">Vœu au pluriel inclusif (לָנוּ = pour nous tous). Particulièrement chargé en contexte israélien post-7 octobre 2023.</div>
+      </div>
+
+      <!-- Cat 1 : Idiomatiques -->
+      <div class="expr-card c1">
+        <span class="expr-cat cat1">Expression idiomatique</span>
+        <div class="expr-heb">מה מאחלים לאדם שמגיע לגיל כזה?</div>
+        <div class="expr-translit">ma me'akhalim le'adam shemagia legil kaze?</div>
+        <div class="expr-fr">Que souhaite-t-on à un homme qui atteint un tel âge ?</div>
+        <div class="expr-note">לְאַחֵל = souhaiter (Pi'el de א-ח-ל). Question rhétorique ouvrant l'article. Formule journalistique typique pour introduire une personnalité exceptionnelle.</div>
+      </div>
+
+      <div class="expr-card c1">
+        <span class="expr-cat cat1">Expression idiomatique</span>
+        <div class="expr-heb">צלול ורהוט</div>
+        <div class="expr-translit">tsalul verahut</div>
+        <div class="expr-fr">Lucide et éloquent</div>
+        <div class="expr-note">Binôme adjectival typique du journalisme hébreu pour décrire l'état mental d'une personne âgée. צָלוּל (clair, cristallin) + רָהוּט (fluide, bien articulé). Contraste implicite avec l'âge avancé.</div>
+      </div>
+
+      <div class="expr-card c1">
+        <span class="expr-cat cat1">Expression idiomatique</span>
+        <div class="expr-heb">העמיד שני דורות של מוזיקאים</div>
+        <div class="expr-translit">he'emid shnei dorot shel muzika'im</div>
+        <div class="expr-fr">Il a formé / il a élevé deux générations de musiciens</div>
+        <div class="expr-note">Hif'il de ע-מ-ד : littéralement « faire se tenir debout ». Métaphore pédagogique forte : le maître comme pilier sur lequel les générations s'élèvent.</div>
+      </div>
+
+      <div class="expr-card c1">
+        <span class="expr-cat cat1">Expression idiomatique</span>
+        <div class="expr-heb">שומרים איתו על קשר</div>
+        <div class="expr-translit">shomrim ito al kesher</div>
+        <div class="expr-fr">Ils gardent contact avec lui</div>
+        <div class="expr-note">לִשְׁמֹר עַל קֶשֶׁר : locution figée (garder-sur-lien). Équivalent exact du français « maintenir un lien ». קֶשֶׁר signifie aussi « nœud » et « complot ».</div>
+      </div>
+
+      <div class="expr-card c1">
+        <span class="expr-cat cat1">Expression idiomatique</span>
+        <div class="expr-heb">נזכר רוט</div>
+        <div class="expr-translit">nizkhar Rot</div>
+        <div class="expr-fr">Se rappelle Rot / Rot se souvient</div>
+        <div class="expr-note">Nif'al réflexif de ז-כ-ר (se souvenir). Verbe de mémoire très courant dans les témoignages de la Shoah. L'ordre Verbe-Sujet est typique du style journalistique hébreu.</div>
+      </div>
+
+      <!-- Cat 2 : Survie / témoignage -->
+      <div class="expr-card c2">
+        <span class="expr-cat cat2">Formule de témoignage</span>
+        <div class="expr-heb">הזמנים ההם</div>
+        <div class="expr-translit">hazmanim hahem</div>
+        <div class="expr-fr">Ces temps-là / cette époque-là</div>
+        <div class="expr-note">Euphémisme pudique pour désigner la Shoah. Le démonstratif הֵם (lointain) marque la distance temporelle et émotionnelle. Construction typique de la mémoire traumatique.</div>
+      </div>
+
+      <div class="expr-card c2">
+        <span class="expr-cat cat2">Formule de témoignage</span>
+        <div class="expr-heb">השאירו בחיים</div>
+        <div class="expr-translit">hish'iru bekhayim</div>
+        <div class="expr-fr">Ils l'ont laissé en vie / ils l'ont maintenu en vie</div>
+        <div class="expr-note">Hif'il passif implicite. Le sujet indéfini (hish'iru = ils ont laissé) renvoie aux nazis sans les nommer. בְּחַיִּים (littéralement « dans la vie ») est une locution fixe.</div>
+      </div>
+
+      <div class="expr-card c2">
+        <span class="expr-cat cat2">Formule de témoignage</span>
+        <div class="expr-heb">בפינוי גופות</div>
+        <div class="expr-translit">bevinui gufot</div>
+        <div class="expr-fr">Dans l'évacuation / le déblaiement des corps</div>
+        <div class="expr-note">פִּינוּי (nom d'action Pi'el de פ-נ-י) = évacuation, déblayage. גּוּפוֹת = cadavres. Euphémisme administratif nazi repris dans le témoignage.</div>
+      </div>
+
+      <div class="expr-card c2">
+        <span class="expr-cat cat2">Formule de témoignage</span>
+        <div class="expr-heb">כשהייתה סכנה כל דקה</div>
+        <div class="expr-translit">kshehayta sakana kol daka</div>
+        <div class="expr-fr">Quand il y avait un danger à chaque minute</div>
+        <div class="expr-note">כָּל דַּקָּה = toutes les minutes / à chaque instant. Expression hyperbole de la menace permanente. דַּקָּה (minute) est un arabisme (دقيقة).</div>
+      </div>
+
+      <!-- Cat 3 : Musicales -->
+      <div class="expr-card c3">
+        <span class="expr-cat cat3">Métaphore musicale</span>
+        <div class="expr-heb">אחד המעבדים והמנצחים הבולטים</div>
+        <div class="expr-translit">ekhad hame'abdim vehamentsakhim haboiltim</div>
+        <div class="expr-fr">L'un des arrangeurs et chefs d'orchestre les plus éminents</div>
+        <div class="expr-note">מְעַבֵּד (Pi'el beinoni de ע-ב-ד) = arrangeur. מְנַצֵּחַ (Pi'el beinoni de נ-צ-ח) = chef d'orchestre, littéralement « celui qui fait triompher ». בּוֹלֵט = qui ressort, éminent.</div>
+      </div>
+
+      <div class="expr-card c3">
+        <span class="expr-cat cat3">Métaphore musicale</span>
+        <div class="expr-heb">הצטרף לתזמורת של המחנה</div>
+        <div class="expr-translit">hitstaref letizmoret shel hamakhane</div>
+        <div class="expr-fr">Il a rejoint l'orchestre du camp</div>
+        <div class="expr-note">הִצְטָרֵף (Hitpa'el de צ-ר-פ) = se joindre, se rattacher. תִּזְמֹרֶת (de ז-מ-ר = chanter/jouer) = orchestre. Les orchestres des camps de concentration sont un phénomène historique documenté.</div>
+      </div>
+
+      <div class="expr-card c3">
+        <span class="expr-cat cat3">Métaphore musicale</span>
+        <div class="expr-heb">עשר דקות שנראו כמו נצח</div>
+        <div class="expr-translit">eser dakot shener'u kmo netsakh</div>
+        <div class="expr-fr">Dix minutes qui ont semblé une éternité</div>
+        <div class="expr-note">Hyperbole temporelle classique. נֶצַח (éternité, victoire) est une racine sémitique profonde. L'expression condense l'angoisse de la performance sous la menace de mort.</div>
+      </div>
+
+      <div class="expr-card c3">
+        <span class="expr-cat cat3">Métaphore musicale</span>
+        <div class="expr-heb">עיבד מחצית משיריו</div>
+        <div class="expr-translit">ibed mekhetsit mishirav</div>
+        <div class="expr-fr">Il a arrangé la moitié de ses [les] chansons</div>
+        <div class="expr-note">עִבֵּד (Pi'el de ע-ב-ד) = arranger, adapter. מֶחֱצִית = la moitié. שִׁירָיו = ses chansons (pl. + suffixe pronominal 3ms). Valeur testimoniale : demi-œuvre d'un compositeur.</div>
+      </div>
+
+      <!-- Cat 4 : Temporelles -->
+      <div class="expr-card c4">
+        <span class="expr-cat cat4">Expression temporelle</span>
+        <div class="expr-heb">שלשום</div>
+        <div class="expr-translit">shilshom</div>
+        <div class="expr-fr">Avant-hier</div>
+        <div class="expr-note">Adverbe temporel archaïque, figé. Composé de שָׁלוֹשׁ (trois) + יוֹם (jour) : « il y a trois jours » dans l'usage biblique, mais signifie « avant-hier » en hébreu moderne. Rare dans les langues romanes modernes.</div>
+      </div>
+
+      <div class="expr-card c4">
+        <span class="expr-cat cat4">Expression temporelle</span>
+        <div class="expr-heb">בליל הסילבסטר של 1944</div>
+        <div class="expr-translit">beleil hasilvester shel 1944</div>
+        <div class="expr-fr">La nuit du réveillon du Nouvel An 1944</div>
+        <div class="expr-note">סִילְבֶּסְטֶר vient du latin Sylvester (Saint Sylvestre, 31 décembre). Emprunt direct à l'allemand/yiddish Silvester. En hébreu israélien, ce terme désigne spécifiquement le réveillon du 31 décembre.</div>
+      </div>
+
+      <div class="expr-card c4">
+        <span class="expr-cat cat4">Expression temporelle</span>
+        <div class="expr-heb">ב-1960 עלה לישראל</div>
+        <div class="expr-translit">be-1960 ala leYisrael</div>
+        <div class="expr-fr">En 1960 il fit son alyah / il monta en Israël</div>
+        <div class="expr-note">עָלָה (Qal de ע-ל-ה) = monter. Terme technique de l'immigration juive en Israël : l'aliyah (עֲלִיָּה). La métaphore de la montée renvoie à la Terre Sainte conçue comme lieu élevé.</div>
+      </div>
+
+      <div class="expr-card c4">
+        <span class="expr-cat cat4">Expression temporelle</span>
+        <div class="expr-heb">גיל כה מופלג</div>
+        <div class="expr-translit">gil ka muflag</div>
+        <div class="expr-fr">Un âge si avancé / aussi remarquable</div>
+        <div class="expr-note">כָּה = si/tellement (adverbe déictique). מוּפְלָג (Huf'al de פ-ל-ג) = extraordinaire, avancé. La locution גִּיל מוּפְלָג est figée pour désigner la grande vieillesse avec respect.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <span>Source : Yedioth Ahronoth / ynet.co.il — 05.07.2025</span>
+    <span>Analyse bilingue réalisée avec Claude · Anthropic · 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
